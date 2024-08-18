@@ -83,6 +83,23 @@ To run:
 nmap -Pn -vvv -p $PORTS -A -sC 127.0.0.1
 ```
 
+# Exporting Nmap Reports
+
+Create a place on the machine for the output
+```console
+mkdir -p /report
+```
+
+Give it permissions for docker to write to
+```console
+chmod 777 /report
+```
+
+Adding the docker options for a mapped file
+```console
+docker run -it --rm --name rusts -v /report:/output rusts:latest -a 10.1.1.2 -- -oA /output/xml
+```
+
 # Random Port Ordering
 If you want to scan ports in a random order (which will help with not setting off firewalls) run RustScan like this:
 
